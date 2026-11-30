@@ -7,7 +7,7 @@ class Solution(object):
         right_max = 0
         while left < right:
             if height[left] < height[right]:
-                left_max = max(left_max, height[left])        
+                left_max = max(left_max,height[left])
                 water += left_max - height[left]
                 left += 1
             else:
