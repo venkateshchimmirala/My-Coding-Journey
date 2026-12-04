@@ -1,17 +1,9 @@
 
-/* =========================
-   1. Global Reset
-========================= */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
-/* =========================
-   2. Body Styling
-========================= */
 
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
@@ -21,167 +13,157 @@ body {
     align-items: center;
     padding: 40px 15px;
 
-    background: linear-gradient(
-        135deg,
-        #667eea,
-        #764ba2,
-        #6dd5ed
-    );
+    background-image:
+        linear-gradient(
+            rgba(20, 10, 45, 0.55),
+            rgba(20, 10, 45, 0.55)
+        ),
+        url("background.png");
 
-    background-size: 300% 300%;
-    animation: backgroundMove 10s ease infinite;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    animation: backgroundZoom 15s ease-in-out infinite alternate;
 }
 
-/* Background Animation */
-
-@keyframes backgroundMove {
-    0% {
-        background-position: 0% 50%;
+@keyframes backgroundZoom {
+    from {
+        background-size: 100% 100%;
     }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
+    to {
+        background-size: 110% 110%;
     }
 }
-
-/* =========================
-   3. Form Container
-========================= */
 
 form {
     width: 100%;
-    max-width: 550px;
-
+    max-width: 570px;
     padding: 35px;
 
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(15px);
 
-    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 22px;
 
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(168, 85, 247, 0.3);
 
-    animation: formAppear 1s ease;
+    animation: formEnter 1s ease-out, cardGlow 4s ease-in-out infinite alternate;
 }
 
-/* Form Entrance Animation */
-
-@keyframes formAppear {
+@keyframes formEnter {
     from {
         opacity: 0;
-        transform: translateY(50px) scale(0.95);
+        transform: translateY(60px) scale(0.95);
     }
-
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
 }
 
-/* =========================
-   4. Heading
-========================= */
+@keyframes cardGlow {
+    from {
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+    to {
+        box-shadow: 0 20px 50px rgba(124, 58, 237, 0.35);
+    }
+}
 
 h1 {
     text-align: center;
-    color: #4338ca;
-    font-size: 28px;
+    color: #512b81;
+    font-size: 29px;
     margin-bottom: 12px;
+    animation: headingGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes headingGlow {
+    from {
+        text-shadow: 0 0 2px #a78bfa;
+    }
+    to {
+        text-shadow: 0 0 12px #8b5cf6;
+    }
 }
 
 p {
     text-align: center;
     color: #666;
-    margin-bottom: 20px;
     font-size: 15px;
+    margin-bottom: 20px;
 }
-
-/* =========================
-   5. Labels
-========================= */
 
 form > label {
     display: inline-block;
     font-weight: 600;
     color: #333;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
 }
-
-/* =========================
-   6. Input Fields
-========================= */
 
 input[type="text"],
 input[type="email"],
 input[type="tel"],
 input[type="date"],
-select {
+select,
+textarea {
     width: 100%;
     padding: 13px;
-
     margin-top: 7px;
     margin-bottom: 18px;
 
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
 
     font-size: 14px;
+    font-family: inherit;
 
-    background: #f9fafb;
+    background: rgba(255, 255, 255, 0.85);
 
     transition: all 0.3s ease;
 }
 
-/* Input Focus Animation */
-
-input[type="text"]:focus,
-input[type="email"]:focus,
-input[type="tel"]:focus,
-input[type="date"]:focus,
-select:focus {
+input:focus,
+select:focus,
+textarea:focus {
     outline: none;
-
-    border-color: #6366f1;
+    border-color: #7c3aed;
 
     background: white;
 
-    box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+    box-shadow: 0 0 12px rgba(124, 58, 237, 0.3);
 
-    transform: scale(1.02);
+    transform: translateY(-2px);
 }
 
-/* Placeholder */
-
-input::placeholder {
+input::placeholder,
+textarea::placeholder {
     color: #999;
 }
 
-/* =========================
-   7. Radio Buttons
-========================= */
-
-input[type="radio"] {
-    accent-color: #6366f1;
-    cursor: pointer;
-    margin: 8px 5px 18px 0;
-    transform: scale(1.1);
+textarea {
+    resize: vertical;
+    min-height: 100px;
 }
 
-/* =========================
-   8. Checkboxes
-========================= */
-
+input[type="radio"],
 input[type="checkbox"] {
-    accent-color: #6366f1;
+    accent-color: #7c3aed;
     cursor: pointer;
     margin: 8px 5px 18px 0;
-    transform: scale(1.1);
+    transform: scale(1.15);
+    transition: transform 0.2s ease;
 }
 
-/* Radio and Checkbox Labels */
+input[type="radio"]:hover,
+input[type="checkbox"]:hover {
+    transform: scale(1.35);
+}
 
 input[type="radio"] + label,
 input[type="checkbox"] + label {
@@ -189,53 +171,34 @@ input[type="checkbox"] + label {
     font-weight: normal;
     margin-right: 10px;
     cursor: pointer;
+    color: #444;
 }
-
-/* =========================
-   9. Buttons
-========================= */
 
 button {
     padding: 13px 25px;
-
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
 
     font-size: 15px;
     font-weight: 600;
 
     cursor: pointer;
-
     transition: all 0.3s ease;
 }
 
-/* Register Button */
-
 button[type="submit"] {
-    background: linear-gradient(
-        135deg,
-        #667eea,
-        #764ba2
-    );
-
+    background: linear-gradient(135deg, #7c3aed, #512b81);
     color: white;
 }
 
-/* Register Hover */
-
 button[type="submit"]:hover {
-    transform: translateY(-4px);
-
-    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
 }
-
-/* Register Click */
 
 button[type="submit"]:active {
-    transform: scale(0.96);
+    transform: scale(0.95);
 }
-
-/* Reset Button */
 
 button[type="reset"] {
     background: #e5e7eb;
@@ -248,11 +211,10 @@ button[type="reset"]:hover {
     transform: translateY(-4px);
 }
 
-/* =========================
-   10. Mobile Responsive
-========================= */
-
 @media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
 
     form {
         padding: 22px;
@@ -264,7 +226,7 @@ button[type="reset"]:hover {
 
     button {
         width: 100%;
-        margin: 5px 0;
+        margin: 6px 0;
     }
 
     button[type="reset"] {
@@ -272,13 +234,11 @@ button[type="reset"]:hover {
     }
 }
 
-/* Accessibility: Reduce motion */
-
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+        animation: none !important;
+        transition: none !important;
     }
 }
