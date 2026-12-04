@@ -3,64 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STUDENT REGISTRATION FORM.</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Student Registation Form</title>
+    <link rel="stylesheet" href="style.css ">
 </head>
 <body>
-    <h1>Student Registration Form</h1>
-    <p>Please Fill The Details  Below to Register</p>
-    <form >
-        <!--name-->
-        <label for="name">Full Nmae:</label>
-        <input type="text" id="name" name="fullname" placeholder="Enter Your Full Name" required>
+    <form>
+        <h1>Student Registation Form</h1>
+        <p>Fill your Details below for Register</p>
         <br><br>
-        <!--email-->
-        <label for="email">E-mail:</label>
-        <input type="email" id="email" name="email" placeholder="Enterb Your Email" required>
+        <label for="name">Full Name: </label>
+        <input type="text" id="name" name="fullname" placeholder="Enter your name" title="enter full name" required>
         <br><br>
-        <!--phone number-->
-        <label for="mobile">Mobile:</label>
-        <input type="tel" name="phone" id="mobile" placeholder="Enter Your Mobile number" required>
+        <label for="email">E-Mail: </label>
+        <input type="email" name="email" id="email" placeholder="Enter Your email" required title="enter a valid email" pattern="[A-Za-z0-9]+@[A-Za-z0-9]+\.[A-Za-z]{2,}">
         <br><br>
-        <!--date pof birth-->
-        <label for="dob">Date Of Birth</label>
-        <input type="date" name="dob" id="dob" placeholder="Enter Your Date Of Birth">
+        <label for="phone">PHONE: </label>
+        <input type="tel" name="phone" id="phone" placeholder="Enter your mobile number" title="enter a valid phone number" pattern="[6-9][0-9]{9}" required>
         <br><br>
-        <label>Gender:</label>
-        <input type="radio" id="male" name="Gender" value="male">
+        <label for="dob">Date Of Birth: </label>
+        <input type="date" id="dob" name="dob" required title="enter your data of birth">
+        <br><br>
+        <label>Gender: </label>
+        <input type="radio" id="male" name="gender" value="male" required title="select your gender">
         <label for="male">Male</label>
-        <input type="radio" name="Gender" id="female" value="female">
+        <input type="radio" name="gender" id="female" value="female">
         <label for="female">Female</label>
-        <input type="radio" name="Gender" id="other" value="other">
-        <label for="other">Other</label>course 
+        <input type="radio" id="other" name="gender" value="other">
+        <label for="other">Other</label>
         <br><br>
-        <!--course -->
-        <label for="course">Select Course:</label>
-        <select id="course" name="course required">
-            <option value="">Select Course</option>
+        <label for="course">Select Course: </label>
+        <select name="course" id="course" required title="select your course">
+            <option value="">--Select Course--</option>
             <option value="python">Python</option>
             <option value="java">Java</option>
-            <option value="Data Analyist">Data Analyist</option>
-            <option value="Sql">Sql</option>
+            <option value="sql">SQL</option>
         </select>
         <br><br>
-        <!--skills-->
-        <label>Skills:</label>
-        <input type="checkbox" id="python" name="skills" value="python">
+        <label>Skills: </label>
+        <input type="checkbox" id="python" name="skills" value="python" title="select known skills">
         <label for="python">Python</label>
         <input type="checkbox" id="java" name="skills" value="java">
         <label for="java">Java</label>
-        <input type="checkbox" id="java script" name="skills" value="java script">
-        <label for="java script">Java Script</label>
-        <input type="checkbox" id="sql" name="skills" value="sql">
-        <label for="sql">SQL</label>
-        <br><br>
-        <label for="address">Address:</label>
-        <br>
-        <textarea name="address" id="address"  rows="6" cols="40" placeholder="Enter your address"></textarea>
+        <input type="checkbox" name="skills" id="sql" value="sql">
+        <label for="sql">Sql</label>
+        <input type="checkbox" id="data analyist" name="skills" value="data analyist">
+        <label for="data analyist">Data Analyist</label>
         <br><br>
         <button type="submit">Register</button>
-        <button type="reset">Clear Form</button>
+        <button type="reset">Clear form</button>
     </form>
 </body>
 </html>
+

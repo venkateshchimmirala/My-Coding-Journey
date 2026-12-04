@@ -1,135 +1,284 @@
 
-/* General page styling */
+/* =========================
+   1. Global Reset
+========================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* =========================
+   2. Body Styling
+========================= */
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f0f4f8;
-    padding: 30px 15px;
-    color: #333;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px;
+
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2,
+        #6dd5ed
+    );
+
+    background-size: 300% 300%;
+    animation: backgroundMove 10s ease infinite;
 }
 
-/* Main heading */
+/* Background Animation */
+
+@keyframes backgroundMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* =========================
+   3. Form Container
+========================= */
+
+form {
+    width: 100%;
+    max-width: 550px;
+
+    padding: 35px;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    border-radius: 20px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+
+    animation: formAppear 1s ease;
+}
+
+/* Form Entrance Animation */
+
+@keyframes formAppear {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================
+   4. Heading
+========================= */
+
 h1 {
     text-align: center;
-    color: #1e3a8a;
-    margin-bottom: 10px;
+    color: #4338ca;
+    font-size: 28px;
+    margin-bottom: 12px;
 }
 
-/* Description */
 p {
     text-align: center;
     color: #666;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
+    font-size: 15px;
 }
 
-/* Form container */
-form {
-    max-width: 600px;
-    margin: 0 auto;
-    background-color: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
+/* =========================
+   5. Labels
+========================= */
 
-/* Labels */
-label {
+form > label {
     display: inline-block;
-    font-weight: bold;
-    margin-bottom: 8px;
+    font-weight: 600;
     color: #333;
+    margin-bottom: 8px;
 }
 
-/* Text inputs, date, select and textarea */
+/* =========================
+   6. Input Fields
+========================= */
+
 input[type="text"],
 input[type="email"],
 input[type="tel"],
 input[type="date"],
-select,
-textarea {
+select {
     width: 100%;
-    padding: 12px;
-    margin-top: 5px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
+    padding: 13px;
+
+    margin-top: 7px;
+    margin-bottom: 18px;
+
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    background: #f9fafb;
+
+    transition: all 0.3s ease;
+}
+
+/* Input Focus Animation */
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+select:focus {
     outline: none;
+
+    border-color: #6366f1;
+
+    background: white;
+
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+
+    transform: scale(1.02);
 }
 
-/* Focus effect */
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+/* Placeholder */
+
+input::placeholder {
+    color: #999;
 }
 
-/* Radio buttons and checkboxes */
-input[type="radio"],
-input[type="checkbox"] {
-    margin-right: 6px;
-    accent-color: #2563eb;
+/* =========================
+   7. Radio Buttons
+========================= */
+
+input[type="radio"] {
+    accent-color: #6366f1;
     cursor: pointer;
+    margin: 8px 5px 18px 0;
+    transform: scale(1.1);
 }
 
-/* Radio and checkbox labels */
+/* =========================
+   8. Checkboxes
+========================= */
+
+input[type="checkbox"] {
+    accent-color: #6366f1;
+    cursor: pointer;
+    margin: 8px 5px 18px 0;
+    transform: scale(1.1);
+}
+
+/* Radio and Checkbox Labels */
+
 input[type="radio"] + label,
 input[type="checkbox"] + label {
-    margin-right: 15px;
+    display: inline-block;
     font-weight: normal;
+    margin-right: 10px;
     cursor: pointer;
 }
 
-/* Textarea */
-textarea {
-    resize: vertical;
-}
+/* =========================
+   9. Buttons
+========================= */
 
-/* Buttons */
 button {
-    padding: 12px 22px;
+    padding: 13px 25px;
+
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
+
     font-size: 15px;
+    font-weight: 600;
+
     cursor: pointer;
-    transition: 0.3s;
+
+    transition: all 0.3s ease;
 }
 
-/* Register button */
+/* Register Button */
+
 button[type="submit"] {
-    background-color: #2563eb;
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
     color: white;
 }
 
+/* Register Hover */
+
 button[type="submit"]:hover {
-    background-color: #1d4ed8;
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
 }
 
-/* Reset button */
+/* Register Click */
+
+button[type="submit"]:active {
+    transform: scale(0.96);
+}
+
+/* Reset Button */
+
 button[type="reset"] {
-    background-color: #e5e7eb;
+    background: #e5e7eb;
     color: #333;
     margin-left: 10px;
 }
 
 button[type="reset"]:hover {
-    background-color: #d1d5db;
+    background: #d1d5db;
+    transform: translateY(-4px);
 }
 
-/* Responsive design */
+/* =========================
+   10. Mobile Responsive
+========================= */
+
 @media (max-width: 600px) {
+
     form {
-        padding: 20px;
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 23px;
     }
 
     button {
         width: 100%;
         margin: 5px 0;
+    }
+
+    button[type="reset"] {
+        margin-left: 0;
+    }
+}
+
+/* Accessibility: Reduce motion */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
