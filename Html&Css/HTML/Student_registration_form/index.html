@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDENT REGISTRATION FORM.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Student Registration Form</h1>
+    <p>Please Fill The Details  Below to Register</p>
+    <form >
+        <!--name-->
+        <label for="name">Full Nmae:</label>
+        <input type="text" id="name" name="fullname" placeholder="Enter Your Full Name" required>
+        <br><br>
+        <!--email-->
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" placeholder="Enterb Your Email" required>
+        <br><br>
+        <!--phone number-->
+        <label for="mobile">Mobile:</label>
+        <input type="tel" name="phone" id="mobile" placeholder="Enter Your Mobile number" required>
+        <br><br>
+        <!--date pof birth-->
+        <label for="dob">Date Of Birth</label>
+        <input type="date" name="dob" id="dob" placeholder="Enter Your Date Of Birth">
+        <br><br>
+        <label>Gender:</label>
+        <input type="radio" id="male" name="Gender" value="male">
+        <label for="male">Male</label>
+        <input type="radio" name="Gender" id="female" value="female">
+        <label for="female">Female</label>
+        <input type="radio" name="Gender" id="other" value="other">
+        <label for="other">Other</label>course 
+        <br><br>
+        <!--course -->
+        <label for="course">Select Course:</label>
+        <select id="course" name="course required">
+            <option value="">Select Course</option>
+            <option value="python">Python</option>
+            <option value="java">Java</option>
+            <option value="Data Analyist">Data Analyist</option>
+            <option value="Sql">Sql</option>
+        </select>
+        <br><br>
+        <!--skills-->
+        <label>Skills:</label>
+        <input type="checkbox" id="python" name="skills" value="python">
+        <label for="python">Python</label>
+        <input type="checkbox" id="java" name="skills" value="java">
+        <label for="java">Java</label>
+        <input type="checkbox" id="java script" name="skills" value="java script">
+        <label for="java script">Java Script</label>
+        <input type="checkbox" id="sql" name="skills" value="sql">
+        <label for="sql">SQL</label>
+        <br><br>
+        <label for="address">Address:</label>
+        <br>
+        <textarea name="address" id="address"  rows="6" cols="40" placeholder="Enter your address"></textarea>
+        <br><br>
+        <button type="submit">Register</button>
+        <button type="reset">Clear Form</button>
+    </form>
+</body>
+</html>
