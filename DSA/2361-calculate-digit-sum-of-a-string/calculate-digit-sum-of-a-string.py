@@ -3,8 +3,8 @@ class Solution(object):
         while len(s) > k:
             result = ''
             for i in range(0, len(s), k):
-                total = 0
                 a = s[i:i+k]
+                total = 0
                 for j in a:
                     total += int(j)
                 result += str(total)
